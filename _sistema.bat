@@ -29,7 +29,7 @@ timeout /t 10 /nobreak >nul
 
 echo.
 echo Abrindo o painel do administrador no navegador do computador...
-start http://localhost:4200/admin-secreto
+start http://%LOCALIP%:4200/admin-secreto
 
 echo.
 echo ===================================================================
