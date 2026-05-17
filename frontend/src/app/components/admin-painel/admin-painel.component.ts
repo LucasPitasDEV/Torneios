@@ -23,6 +23,11 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
 
   abaAtiva: 'gerenciamento' | 'auditoria' = 'gerenciamento';
 
+  modalCompartilhar = false;
+  linkEspectador = '';
+  qrCodeUrl = '';
+  linkCopiado = false;
+
   constructor(public torneioService: TorneioService) {}
 
   ngOnInit(): void {
@@ -106,5 +111,28 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  }
+
+  abrirCompartilhar(): void {
+    const host = window.location.hostname || 'localhost';
+    const port = window.location.port || '4200';
+    this.linkEspectador = `http://${host}:${port}/espectador`;
+    const encoded = encodeURIComponent(this.linkEspectador);
+    this.qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encoded}`;
+    this.linkCopiado = false;
+    this.modalCompartilhar = true;
+  }
+
+  fecharCompartilhar(event: MouseEvent): void {
+    if ((event.target as HTMLElement).classList.contains('modal-overlay')) {
+      this.modalCompartilhar = false;
+    }
+  }
+
+  copiarLink(): void {
+    navigator.clipboard.writeText(this.linkEspectador).then(() => {
+      this.linkCopiado = true;
+      setTimeout(() => this.linkCopiado = false, 3000);
+    });
   }
 }
