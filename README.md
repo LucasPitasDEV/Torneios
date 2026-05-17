@@ -130,3 +130,26 @@ Ao entrar no Mata-Mata, o sistema divide automaticamente os atletas em **Chave P
 ---
 
 Divirta-se gerenciando o seu torneio com o máximo de profissionalismo e tecnologia! 🏓🏆🚀
+
+---
+
+## 👨‍💻 Desenvolvedor & Proprietário
+
+| | |
+|---|---|
+| **Nome** | Lucas Pitas Baptista |
+| **Cargo** | Engenheiro de Software & Desenvolvedor Fullstack |
+| **GitHub** | [@LucasPitasDEV](https://github.com/LucasPitasDEV) |
+| **LinkedIn** | [lucaspitas](https://www.linkedin.com/in/lucaspitas) |
+| **E-mail** | pitas.contato@gmail.com |
+
+## ⚖️ Licença e Restrições de Uso
+
+Este sistema é de **propriedade exclusiva de Lucas Pitas Baptista**.
+
+- ❌ É **proibido** redistribuir, vender ou comercializar este sistema sem autorização expressa e por escrito do desenvolvedor.
+- ❌ É **proibido** remover ou alterar qualquer crédito de autoria presente no sistema.
+- ✅ É **permitido** utilizar o sistema para organizar torneios internos próprios.
+- ✅ É **permitido** compartilhar o link de acesso com atletas e espectadores durante eventos.
+
+Para licenciamento comercial ou personalizações, entre em contato: **pitas.contato@gmail.com**

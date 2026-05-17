@@ -1,0 +1,48 @@
+================================================================================
+               SOBRE O SISTEMA DE TORNEIOS DE TENIS DE MESA
+================================================================================
+
+Este sistema foi desenvolvido sob medida para gerenciamento profissional de 
+torneios locais de Tenis de Mesa, com suporte a multiplas categorias, fase de 
+grupos, chaveamento de mata-mata, podio de campeoes e tela de espectador 
+mobile-first em tempo real.
+
+================================================================================
+DESENVOLVEDOR E PROPRIETARIO DO SISTEMA
+================================================================================
+
+Nome:     Lucas Pitas Baptista
+Cargo:    Engenheiro de Software & Desenvolvedor Fullstack
+GitHub:   https://github.com/LucasPitasDEV
+LinkedIn: https://www.linkedin.com/in/lucaspitas
+E-mail:   pitas.contato@gmail.com
+
+================================================================================
+LICENCA E RESTRICOES DE USO
+================================================================================
+
+Este sistema e de propriedade exclusiva de Lucas Pitas Baptista.
+
+E PROIBIDO:
+  - Redistribuir, vender ou comercializar este sistema (total ou parcialmente)
+    sem a autorizacao expressa e por escrito do desenvolvedor.
+  - Remover ou alterar qualquer credito de autoria presente no sistema.
+  - Utilizar o codigo-fonte para criar produtos derivados sem autorizacao.
+
+E PERMITIDO:
+  - Utilizar o sistema para organizar torneios internos proprios.
+  - Compartilhar o link de acesso com atletas e espectadores durante eventos.
+
+Para licenciamento comercial, parcerias ou personalizacoes, entre em contato
+diretamente com o desenvolvedor pelo e-mail acima.
+
+================================================================================
+VERSAO DO SISTEMA
+================================================================================
+
+  Versao:      1.0.0
+  Tecnologias: Angular 17 + Node.js/Express + JSON Storage
+  Plataforma:  Windows (Rede Local Wi-Fi)
+  Build:       Producao (dist/frontend)
+
+================================================================================
