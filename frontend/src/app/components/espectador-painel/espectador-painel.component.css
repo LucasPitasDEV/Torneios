@@ -1,0 +1,195 @@
+.espectador-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.mobile-header {
+  background-color: var(--surface-color);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mobile-header h1 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--accent-blue);
+}
+
+.fase-badge {
+  background-color: var(--accent-green);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.mobile-nav {
+  display: flex;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav button {
+  flex: none;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 15px 20px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.mobile-nav button.ativo {
+  color: var(--accent-blue);
+  border-bottom: 3px solid var(--accent-blue);
+}
+
+.mobile-content {
+  padding: 15px;
+  flex: 1;
+}
+
+.msg-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: 30px;
+}
+
+.grupo-section {
+  margin-bottom: 25px;
+}
+
+.grupo-section h2 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  border-left: 4px solid var(--accent-blue);
+  padding-left: 10px;
+}
+
+.jogo-card {
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.jogo-status {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.jogo-status.encerrado {
+  color: var(--accent-green);
+}
+
+.competidor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 1rem;
+}
+
+.competidor .nome {
+  font-weight: 500;
+}
+
+.competidor .set {
+  background-color: var(--surface-hover);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.arbitro-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.8rem;
+  color: var(--accent-blue);
+}
+
+.vencedor-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.8rem;
+  color: var(--accent-green);
+  font-weight: bold;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  color: var(--text-secondary);
+  font-weight: normal;
+}
+
+.zona-classificacao td {
+  background-color: rgba(0, 200, 83, 0.05);
+}
+
+.timeline {
+  border-left: 2px solid var(--border-color);
+  margin-left: 10px;
+  padding-left: 15px;
+}
+
+.timeline-item {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+}
+
+.timeline-item .time {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.timeline-item .content {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}

@@ -1,0 +1,271 @@
+<div class="espectador-container" *ngIf="torneio && db">
+  
+  <header class="app-header" style="display: flex; flex-direction: column; align-items: center; padding-bottom: 10px;">
+    <h1 style="margin-bottom: 5px;">🏆 Torneio de Tênis de Mesa</h1>
+    
+    <div class="cat-selector" style="text-align: center; width: 100%; max-width: 300px;">
+      <select [ngModel]="torneioService.categoriaAtivaId" (ngModelChange)="torneioService.selecionarCategoria($event)" style="width: 100%; padding: 8px; border-radius: 4px; background: var(--surface-hover); color: white; border: 1px solid var(--border-color); font-size: 1rem;">
+         <option *ngFor="let cat of db.categorias" [value]="cat.id">Categoria: {{cat.nome}}</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="mobile-nav">
+    <button [class.ativo]="abaAtiva === 'jogos'" (click)="setAba('jogos')">Jogos</button>
+    <button [class.ativo]="abaAtiva === 'classificacao'" (click)="setAba('classificacao')">Classificação</button>
+    <button [class.ativo]="abaAtiva === 'historico'" (click)="setAba('historico')">Histórico</button>
+    <button [class.ativo]="abaAtiva === 'auditoria'" (click)="setAba('auditoria')">Logs</button>
+    <button [class.ativo]="abaAtiva === 'regras'" (click)="setAba('regras')">Regras</button>
+    <button [class.ativo]="abaAtiva === 'sobre'" (click)="setAba('sobre')">Sobre</button>
+  </nav>
+
+  <main class="mobile-content">
+
+    <!-- ABA DE JOGOS -->
+    <div *ngIf="abaAtiva === 'jogos'">
+      
+      <div *ngIf="torneio.fase === 'inscricao'" class="msg-empty">
+        <p>O torneio ainda não iniciou. Atletas inscritos: {{torneio.atletas.length}}</p>
+      </div>
+
+      <div *ngIf="torneio.fase === 'grupos'">
+        <div *ngFor="let grupo of torneio.grupos" class="grupo-section">
+          <h2>{{grupo.nome}}</h2>
+          <div class="jogo-card" *ngFor="let jogo of grupo.jogos">
+            <div class="jogo-status" [ngClass]="{'encerrado': jogo.encerrado}">
+              {{ jogo.encerrado ? 'Finalizado' : 'Em breve' }}
+            </div>
+            
+            <div class="competidor">
+               <span class="nome">{{ torneioService.getAtletaNome(jogo.atleta1Id) }}</span>
+               <span class="set">{{jogo.setAtleta1}}</span>
+            </div>
+            <div class="competidor">
+               <span class="nome">{{ torneioService.getAtletaNome(jogo.atleta2Id) }}</span>
+               <span class="set">{{jogo.setAtleta2}}</span>
+            </div>
+
+            <div class="arbitro-info">
+              Árbitro da vez: {{ torneioService.getAtletaNome(jogo.arbitroId || '') }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="torneio.fase === 'matamata'">
+        <div *ngIf="podioPrincipal()" class="champion-banner ouro" style="text-align: left; background: linear-gradient(135deg, #fffcf0 0%, #fff5c0 100%); border: 2px solid gold; padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #333; box-shadow: 0 4px 12px rgba(255,215,0,0.2);">
+           <h3 style="margin-top:0; color: #b8860b;">🏆 Pódio Chave Principal ({{torneio.nome}})</h3>
+           <p style="margin:4px 0; font-size: 1.1rem;">🥇 Ouro: <strong>{{podioPrincipal().ouro?.nome}}</strong></p>
+           <p style="margin:4px 0; font-size: 1.1rem;">🥈 Prata: <strong>{{podioPrincipal().prata?.nome}}</strong></p>
+           <p style="margin:4px 0; font-size: 1.1rem;">🥉 Bronze: <strong>{{podioPrincipal().bronze?.nome}}</strong></p>
+        </div>
+
+        <div *ngIf="podioSecundario()" class="champion-banner prata" style="text-align: left; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border: 2px solid #adb5bd; padding: 15px; border-radius: 8px; margin-bottom: 25px; color: #333; box-shadow: 0 4px 12px rgba(173,181,189,0.2);">
+           <h3 style="margin-top:0; color: #495057;">🏆 Pódio Chave Secundária ({{torneio.nome}})</h3>
+           <p style="margin:4px 0; font-size: 1.1rem;">🥇 Ouro: <strong>{{podioSecundario().ouro?.nome}}</strong></p>
+           <p style="margin:4px 0; font-size: 1.1rem;">🥈 Prata: <strong>{{podioSecundario().prata?.nome}}</strong></p>
+           <p style="margin:4px 0; font-size: 1.1rem;">🥉 Bronze: <strong>{{podioSecundario().bronze?.nome}}</strong></p>
+        </div>
+
+        <div class="grupo-section">
+          <h2>Chave Principal (A)</h2>
+          <div class="jogo-card" *ngFor="let jogo of torneio.chavePrincipal">
+             <div class="jogo-status" [ngClass]="{'encerrado': jogo.encerrado}">
+              {{ jogo.encerrado ? 'Finalizado' : 'Em breve' }}
+            </div>
+            <div class="competidor">
+               <span class="nome">{{ torneioService.getAtletaNome(jogo.atleta1Id) }}</span>
+               <span class="set">{{jogo.setAtleta1}}</span>
+            </div>
+            <div class="competidor">
+               <span class="nome">{{ torneioService.getAtletaNome(jogo.atleta2Id) }}</span>
+               <span class="set">{{jogo.setAtleta2}}</span>
+            </div>
+            <div class="vencedor-info" *ngIf="jogo.encerrado">
+              Vencedor: {{ torneioService.getAtletaNome(jogo.vencedorId || '') }}
+            </div>
+          </div>
+        </div>
+
+        <div class="grupo-section">
+          <h2>Chave Secundária (B)</h2>
+          <div class="jogo-card" *ngFor="let jogo of torneio.chaveSecundaria">
+            <div class="jogo-status" [ngClass]="{'encerrado': jogo.encerrado}">
+              {{ jogo.encerrado ? 'Finalizado' : 'Em breve' }}
+            </div>
+            <div class="competidor">
+               <span class="nome">{{ torneioService.getAtletaNome(jogo.atleta1Id) }}</span>
+               <span class="set">{{jogo.setAtleta1}}</span>
+            </div>
+            <div class="competidor">
+               <span class="nome">{{ torneioService.getAtletaNome(jogo.atleta2Id) }}</span>
+               <span class="set">{{jogo.setAtleta2}}</span>
+            </div>
+            <div class="vencedor-info" *ngIf="jogo.encerrado">
+              Vencedor: {{ torneioService.getAtletaNome(jogo.vencedorId || '') }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ABA CLASSIFICACAO -->
+    <div *ngIf="abaAtiva === 'classificacao'">
+       <div *ngIf="torneio.fase === 'inscricao'" class="msg-empty">
+        <p>A fase de grupos ainda não começou.</p>
+      </div>
+
+      <div *ngIf="torneio.fase === 'grupos' || torneio.fase === 'matamata'">
+        <div *ngFor="let grupo of torneio.grupos" class="grupo-section">
+          <h2>{{grupo.nome}}</h2>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Atleta</th>
+                  <th>V-D</th>
+                  <th>Sets</th>
+                  <th>Saldo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let linha of classificacao(grupo)" [ngClass]="{'zona-classificacao': linha.posicao! <= 2}">
+                  <td>{{linha.posicao}}º</td>
+                  <td>{{linha.nomeAtleta}}</td>
+                  <td>{{linha.vitorias}}-{{linha.derrotas}}</td>
+                  <td>{{linha.setsGanhos}}-{{linha.setsPerdidos}}</td>
+                  <td>{{linha.saldoSets}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA AUDITORIA -->
+    <div *ngIf="abaAtiva === 'auditoria'">
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let log of torneio.logs">
+          <div class="time">{{log.timestamp | date:'shortTime'}}</div>
+          <div class="content">{{log.mensagem}}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA HISTORICO -->
+    <div *ngIf="abaAtiva === 'historico'">
+      <h2 style="color: var(--accent-blue)">Torneios Finalizados</h2>
+      
+      <div *ngIf="!db.historico || db.historico.length === 0" class="msg-empty">
+        <p>Nenhum torneio finalizado no histórico.</p>
+      </div>
+
+      <div class="jogo-card" *ngFor="let hist of db.historico">
+         <h3 style="margin-top:0; margin-bottom:5px; color: var(--accent-green)">{{hist.nome}}</h3>
+         <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0;">Encerrado em: {{hist.dataTermino | date:'dd/MM/yyyy HH:mm'}}</p>
+         
+         <div style="margin-top: 10px; margin-bottom: 10px;">
+           <h4 style="margin:0 0 5px 0;">Chave Principal</h4>
+           <p style="margin: 2px 0; font-size: 0.9rem">🥇 Ouro: {{hist.ouroPrincipalNome || 'Não definido'}}</p>
+           <p style="margin: 2px 0; font-size: 0.9rem">🥈 Prata: {{hist.prataPrincipalNome || 'Não definido'}}</p>
+           <p style="margin: 2px 0; font-size: 0.9rem">🥉 Bronze: {{hist.bronzePrincipalNome || 'Não definido'}}</p>
+         </div>
+
+         <div style="margin-top: 10px; margin-bottom: 10px;" *ngIf="hist.ouroSecundarioNome">
+           <h4 style="margin:0 0 5px 0;">Chave Secundária</h4>
+           <p style="margin: 2px 0; font-size: 0.9rem">🥇 Ouro: {{hist.ouroSecundarioNome || 'Não definido'}}</p>
+           <p style="margin: 2px 0; font-size: 0.9rem">🥈 Prata: {{hist.prataSecundarioNome || 'Não definido'}}</p>
+           <p style="margin: 2px 0; font-size: 0.9rem">🥉 Bronze: {{hist.bronzeSecundarioNome || 'Não definido'}}</p>
+         </div>
+         
+         <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0;">Total de inscritos: {{hist.atletas?.length || 0}}</p>
+      </div>
+    </div>
+
+    <!-- ABA REGRAS -->
+    <div *ngIf="abaAtiva === 'regras'">
+      <h2 style="color: var(--accent-blue)">📖 Regras Oficiais (Resumo)</h2>
+      
+      <div class="card mt-4" style="text-align: left; line-height: 1.6;">
+         <h3 style="color: var(--text-primary); margin-top:0;">Pontuação de um Set</h3>
+         <ul style="padding-left: 20px;">
+           <li>Um set é vencido pelo jogador que primeiro atingir <strong>11 pontos</strong>.</li>
+           <li>Se ambos atingirem 10 pontos (empate), o set será vencido pelo jogador que conseguir uma vantagem de <strong>2 pontos</strong> (ex: 12-10, 15-13).</li>
+         </ul>
+
+         <h3 style="color: var(--text-primary);">A Partida</h3>
+         <ul style="padding-left: 20px;">
+           <li>A fase de grupos é disputada em "Melhor de 3 sets" (vence quem ganhar 2 sets).</li>
+           <li>O mata-mata é disputado em "Melhor de 5 sets" (vence quem ganhar 3 sets).</li>
+         </ul>
+
+         <h3 style="color: var(--text-primary);">Serviço (Saque)</h3>
+         <ul style="padding-left: 20px;">
+           <li>A bola deve ser lançada para cima, no mínimo 16 cm, sem qualquer efeito.</li>
+           <li>O direito de sacar muda a cada <strong>2 pontos</strong> (independentemente de quem os marcou).</li>
+           <li>A partir do placar de 10-10, o serviço muda a cada <strong>1 ponto</strong> conquistado.</li>
+         </ul>
+
+         <h3 style="color: var(--text-primary);">Desempate na Tabela</h3>
+         <p>Caso haja empate entre dois ou mais atletas na fase de grupos, a ordem de desempate adotada por este sistema é:</p>
+         <ol style="padding-left: 20px;">
+           <li>Vitórias Totais</li>
+           <li>Confronto Direto</li>
+           <li>Saldo de Sets (Sets Ganhos - Sets Perdidos)</li>
+           <li>Razão de Sets (Sets Ganhos / Sets Perdidos)</li>
+           <li>Saldo de Pontos (Pontos Feitos - Pontos Sofridos)</li>
+         </ol>
+         <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 10px;">
+            Fonte oficial: <a href="https://www.usatt.org/rules-of-table-tennis" target="_blank" style="color: var(--accent-blue);">USA Table Tennis / Federação Internacional</a>
+         </p>
+      </div>
+    </div>
+
+    <!-- ABA SOBRE -->
+    <div *ngIf="abaAtiva === 'sobre'">
+      <h2 style="color: var(--accent-blue)">👨‍💻 Sobre o Desenvolvedor</h2>
+      
+      <div class="card mt-4" style="text-align: center; line-height: 1.6;">
+         <h3 style="color: var(--text-primary); margin-top:0;">Lucas Pitas Baptista</h3>
+         <p style="color: var(--text-secondary); margin-bottom: 20px;">Engenheiro de Software & Desenvolvedor Fullstack</p>
+         
+         <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+           <a href="https://github.com/LucasPitasDEV" target="_blank" style="color: var(--accent-blue); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+             <span style="font-size:1.2rem;">🐙</span> GitHub: LucasPitasDEV
+           </a>
+           <a href="https://www.linkedin.com/in/lucaspitas" target="_blank" style="color: var(--accent-blue); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+             <span style="font-size:1.2rem;">💼</span> LinkedIn: lucaspitas
+           </a>
+           <a href="mailto:pitas.contato@gmail.com" style="color: var(--accent-blue); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+             <span style="font-size:1.2rem;">📧</span> E-mail: pitas.contato&#64;gmail.com
+           </a>
+         </div>
+
+         <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            Sistema de Gerenciamento de Torneios de Tênis de Mesa<br>Versão 1.0.0
+         </p>
+         <p style="font-size: 0.75rem; color: #ffaa00; margin-top: 10px; font-weight: bold;">
+            ⚠️ Este sistema não deve ser utilizado ou comercializado sem o consentimento expresso do proprietário.
+         </p>
+      </div>
+    </div>
+    
+    <!-- MODAL DE COMEMORAÇÃO DE VITÓRIA (ESPECTADOR) -->
+    <div *ngIf="celebracao.show" class="modal-overlay no-print" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999; animation: fadeIn 0.3s ease;">
+      <div class="modal-celebracao" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 2px solid gold; border-radius: 16px; padding: 35px 30px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 20px 50px rgba(255,215,0,0.3); animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+         <div style="font-size: 3.5rem; margin-bottom: 10px; animation: bounce 1s infinite alternate;">🏆🎉🏓</div>
+         <h2 style="color: gold; margin: 0 0 10px 0; font-size: 1.8rem;">Vitória Confirmada!</h2>
+         <p style="color: #94a3b8; font-size: 1rem; margin: 0 0 20px 0;">O placar de <strong>{{celebracao.placar}}</strong> acabou de ser registrado na mesa oficial!</p>
+         <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+            <div style="font-size: 0.85rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Vencedor da Partida</div>
+            <div style="font-size: 1.4rem; color: #38bdf8; font-weight: bold;">{{celebracao.vencedorNome}}</div>
+         </div>
+         <button class="btn-green" (click)="celebracao.show = false" style="width: 100%; padding: 14px; font-size: 1.1rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(34,197,94,0.4);">Continuar Acompanhando</button>
+      </div>
+    </div>
+
+  </main>
+</div>
