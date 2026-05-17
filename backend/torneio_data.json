@@ -20,6 +20,27 @@
           "mensagem": "Sistema iniciado. Categoria Série A/B criada."
         }
       ]
+    },
+    {
+      "id": "categoria_2",
+      "nome": "Série C/D",
+      "config": {
+        "tamanhoDoGrupo": 4,
+        "formatoGrupos": "MD3",
+        "formatoMataMata": "MD3"
+      },
+      "fase": "inscricao",
+      "atletas": [],
+      "grupos": [],
+      "chavePrincipal": [],
+      "chaveSecundaria": [],
+      "logs": [
+        {
+          "timestamp": "2026-01-01T00:00:00.000Z",
+          "tipo": "criacao",
+          "mensagem": "Sistema iniciado. Categoria Série C/D criada."
+        }
+      ]
     }
   ],
   "historico": []
