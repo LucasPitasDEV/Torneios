@@ -1,0 +1,131 @@
+================================================================================
+             MANUAL DO ORGANIZADOR - SISTEMA DE TORNEIOS DE TENIS DE MESA
+================================================================================
+
+Este guia pratico foi desenhado para conduzir voce, organizador do torneio, desde 
+a abertura do sistema ate a entrega dos trofeus e arquivamento dos resultados.
+
+================================================================================
+PASSO 1: INICIALIZACAO RAPIDA (O ATALHO MAGICO)
+================================================================================
+Em vez de abrir terminais ou rodar codigos manualmente, utilize a automacao 
+criada para o seu conforto:
+
+1. De dois cliques no arquivo "INICIAR_TORNEIO.vbs" localizado na pasta principal.
+2. O script iniciara automaticamente o servidor e a interface configurada para Wi-Fi.
+3. A janela preta do terminal exibira um quadro em destaque mostrando o seu IP Local 
+   (exemplo: http://192.168.1.15:4200/espectador). Compartilhe este link com os 
+   atletas e espectadores para acessarem do celular.
+4. O navegador do seu computador abrira automaticamente no Painel do Administrador 
+   (http://localhost:4200/admin-secreto).
+
+================================================================================
+PASSO 2: CRIANDO E GERENCIANDO CATEGORIAS
+================================================================================
+No topo do Painel Admin, voce vera as abas de categorias:
+- O sistema ja vem com uma categoria padrao inicial.
+- Para criar novas categorias (ex: Serie A, Serie B, Feminino, Iniciantes), clique 
+  no botao cinza escuro "+ Nova Categoria".
+- Voce pode alternar entre as categorias a qualquer momento clicando nas abas. 
+  Cada categoria possui seu proprio fluxo, atletas e chaveamentos independentes.
+
+================================================================================
+PASSO 3: FASE DE INSCRICOES E CONFIGURACOES
+================================================================================
+Com a categoria selecionada na fase inicial de Inscricao:
+
+1. ADICIONAR ATLETAS: Digite o nome do atleta no campo de texto e clique em 
+   "Adicionar" (ou pressione Enter). A lista de inscritos sera atualizada na tela.
+
+2. CONFIGURACOES DO TORNEIO: No painel lateral direito, ajuste as regras da competicao:
+   - Tamanho dos Grupos: Escolha entre 3, 4 ou 5 atletas por grupo.
+   - Formato dos Grupos: Defina se os jogos serao em Melhor de 3 (MD3) ou Melhor de 5 (MD5).
+   - Formato do Mata-Mata: Defina se as eliminatorias serao em MD3 ou MD5.
+
+3. Quando todos estiverem cadastrados, clique no botao verde "Iniciar Fase de Grupos". 
+   O sistema fara o sorteio inteligente (Fisher-Yates) e dividira os atletas nos grupos.
+
+================================================================================
+PASSO 4: FASE DE GRUPOS E IMPRESSAO DE SUMULAS
+================================================================================
+Agora que os grupos foram gerados:
+
+1. IMPRESSAO DE SUMULAS DE PAPEL: No canto superior direito, clique em "Imprimir Sumulas". 
+   O sistema ocultara automaticamente os botoes e cabeçalhos do site, gerando uma 
+   pagina limpa e pronta para a impressora com os jogos de cada mesa e os nomes dos 
+   arbitros escalados.
+
+2. REGISTRO DE PLACARES: Conforme os jogos terminam nas mesas, insira as parciais dos 
+   sets (ex: 11x8, 11x9) e clique em "Confirmar".
+
+3. COMEMORACAO E TABELA AUTOMATICA: Ao confirmar, um Modal Premium de Comemoracao 
+   aparecera na tela celebrando o vencedor. Ao mesmo tempo, a tabela de classificacao 
+   do grupo e os criterios oficiais de desempate (ITTF/USATT) sao recalculados 
+   instantaneamente em tempo real.
+
+4. CONCLUSAO: Assim que o ultimo placar do ultimo grupo for registrado, um grande 
+   banner azul flutuante surgira no fim da pagina parabenizando a conclusao da fase 
+   e oferecendo o botao "Avançar para o Mata-Mata (Gerar Chaves)".
+
+================================================================================
+PASSO 5: FASE DE MATA-MATA E PODIO EM TEMPO REAL
+================================================================================
+Ao entrar no Mata-Mata, o sistema divide automaticamente os atletas em Chave Principal 
+(Serie A) (1o e 2o colocados de cada grupo) e Chave Secundaria (Serie B) (3o, 4o e 5o 
+colocados), calculando as folgas automaticas (BYEs) se necessario.
+
+1. PLACAR SIMPLIFICADO: No mata-mata, o preenchimento e direto por sets ganhos 
+   (ex: 3 x 0, 3 x 1, 3 x 2). Insira os sets e clique em "Confirmar Resultado".
+
+2. AVANCO DE RODADAS: Conforme os jogos da rodada (ex: Quartas de Final) terminam, role 
+   ate o fim da respectiva chave e clique em "Avançar Rodada" para gerar as Semifinais.
+
+3. FINAIS E TRAVA DE SEGURANCA: Quando chegar na fase final, o sistema gerara a Final 
+   Ouro e a Disputa de 3o Lugar. Ao confirmar os vencedores dessas partidas, o sistema 
+   ativa uma trava de segurança que bloqueia o avanço de novas rodadas e gera o 
+   Podio Oficial de Campeoes.
+
+4. EXPERIENCIA DO ESPECTADOR: Durante todo o processo, os celulares dos espectadores 
+   recebem os modais de comemoracao de vitoria em tempo real e exibem os podios 
+   dourado e prateado no topo da tela.
+
+================================================================================
+PASSO 6: AUDITORIA, HISTORICO E ENCERRAMENTO
+================================================================================
+1. SUB-ABA DE AUDITORIA: No topo do Painel Admin, alterne da aba Gerenciamento para 
+   a aba "Auditoria & Logs". La voce pode acompanhar o historico de todas as acoes.
+
+2. DOWNLOAD DE RELATORIOS (.CSV): Voce pode baixar o log de auditoria individual de 
+   qualquer categoria ou clicar no botao master "Baixar Logs Geral" para obter um 
+   relatorio mestre de todos os torneios da historia do sistema.
+
+3. ENCERRAMENTO E ARQUIVAMENTO: Na aba de Gerenciamento do Mata-Mata, apos o podio ser 
+   formado, clique no botao vermelho "Encerrar Torneio e Salvar no Historico". O 
+   campeonato atual sera arquivado na aba Historico do banco de dados (acessivel para 
+   consulta e download de logs a qualquer momento) e a tela principal sera limpa, 
+   pronta para voce iniciar um novo torneio do zero!
+
+================================================================================
+PASSO 7: SOLUCAO DE PROBLEMAS (CELULAR NAO ACESSA)
+================================================================================
+Se o link (ex: http://192.168.1.15:4200/espectador) abre perfeitamente no seu 
+computador, mas o celular fica carregando e nao abre, o motivo e uma destas duas 
+travas de seguranca do proprio Windows:
+
+1. FIREWALL DO WINDOWS (O BLOQUEIO PADRAO):
+   O Firewall do Windows bloqueia conexoes vindas do Wi-Fi para as portas 4200 e 3000.
+   - SOLUCAO AUTOMATICA: Feche o terminal atual, clique com o BOTAO DIREITO no arquivo 
+     "INICIAR_TORNEIO.vbs" e escolha "Executar como Administrador". O script vai 
+     liberar as portas no Firewall automaticamente!
+   - SOLUCAO MANUAL: No Windows, pesquise por "Firewall do Windows Defender", clique 
+     em "Configuracoes Avancadas", va em "Regras de Entrada" -> "Nova Regra" -> 
+     "Porta" -> TCP -> digite "4200, 3000" -> Permitir a conexao.
+
+2. PERFIL DA REDE WI-FI (PUBLICA VS. PRIVADA):
+   Se o seu Wi-Fi estiver configurado como "Rede Publica" no Windows, o computador 
+   fica invisivel para os celulares.
+   - SOLUCAO: Clique no icone do Wi-Fi no relogio do Windows -> Propriedades da rede 
+     Wi-Fi conectada -> Mude de "Publica" para "Privada".
+
+================================================================================
+Divirta-se gerenciando o seu torneio com o maximo de profissionalismo e tecnologia!
