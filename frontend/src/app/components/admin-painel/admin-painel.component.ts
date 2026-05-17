@@ -1,0 +1,110 @@
+import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TorneioService } from '../../services/torneio.service';
+import { Torneio, BancoDeDados } from '../../models/torneio.models';
+import { Subscription } from 'rxjs';
+import { AdminInscricaoComponent } from './admin-inscricao/admin-inscricao.component';
+import { AdminGruposComponent } from './admin-grupos/admin-grupos.component';
+import { AdminMatamataComponent } from './admin-matamata/admin-matamata.component';
+
+@Component({
+  selector: 'app-admin-painel',
+  standalone: true,
+  imports: [CommonModule, AdminInscricaoComponent, AdminGruposComponent, AdminMatamataComponent],
+  templateUrl: './admin-painel.component.html',
+  styleUrl: './admin-painel.component.css',
+  encapsulation: ViewEncapsulation.None
+})
+export class AdminPainelComponent implements OnInit, OnDestroy {
+  db: BancoDeDados | null = null;
+  torneio: Torneio | null = null;
+  subDb: Subscription | null = null;
+  subTorneio: Subscription | null = null;
+
+  abaAtiva: 'gerenciamento' | 'auditoria' = 'gerenciamento';
+
+  constructor(public torneioService: TorneioService) {}
+
+  ngOnInit(): void {
+    this.subDb = this.torneioService.db$.subscribe(db => this.db = db);
+    this.subTorneio = this.torneioService.torneio$.subscribe(t => this.torneio = t);
+    this.torneioService.carregarTorneio();
+  }
+
+  ngOnDestroy(): void {
+    if (this.subDb) this.subDb.unsubscribe();
+    if (this.subTorneio) this.subTorneio.unsubscribe();
+  }
+
+  setCategoria(id: string) {
+      this.torneioService.selecionarCategoria(id);
+  }
+
+  novaCategoria() {
+      const nome = prompt("Digite o nome da nova categoria (ex: Iniciantes):");
+      if (nome && nome.trim()) {
+          this.torneioService.criarCategoria(nome.trim());
+      }
+  }
+
+  imprimirSumulas(): void {
+    window.print();
+  }
+
+  baixarAuditoriaIndividual(t: Torneio): void {
+    if (!t || !t.logs) return;
+    let csv = 'Data/Hora,Tipo,Mensagem\n';
+    t.logs.forEach(log => {
+      const d = new Date(log.timestamp).toLocaleString();
+      const msg = log.mensagem.replace(/"/g, '""');
+      csv += `"${d}","${log.tipo}","${msg}"\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `auditoria_${t.nome}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  baixarAuditoriaGeral(): void {
+    if (!this.db) return;
+    let csv = 'Torneio/Categoria,Data/Hora,Tipo,Mensagem\n';
+    
+    if (this.db.categorias) {
+        this.db.categorias.forEach(cat => {
+            if (cat.logs) {
+                cat.logs.forEach(log => {
+                    const d = new Date(log.timestamp).toLocaleString();
+                    const msg = log.mensagem.replace(/"/g, '""');
+                    csv += `"${cat.nome} (Ativo)","${d}","${log.tipo}","${msg}"\n`;
+                });
+            }
+        });
+    }
+
+    if (this.db.historico) {
+        this.db.historico.forEach(hist => {
+            if (hist.logs) {
+                hist.logs.forEach(log => {
+                    const d = new Date(log.timestamp).toLocaleString();
+                    const msg = log.mensagem.replace(/"/g, '""');
+                    csv += `"${hist.nome} (Finalizado)","${d}","${log.tipo}","${msg}"\n`;
+                });
+            }
+        });
+    }
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `auditoria_geral_todos_torneios.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+}
