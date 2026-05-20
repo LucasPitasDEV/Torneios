@@ -5,11 +5,19 @@ echo        SISTEMA DE TORNEIOS DE TENIS DE MESA
 echo ========================================================
 echo.
 echo Iniciando o Servidor (Backend)...
-start "Servidor Backend" cmd /k "cd backend && npm start"
+rem --- Preparar diretório de logs ---
+set LOGDIR=%~dp0logs
+if not exist "%LOGDIR%" mkdir "%LOGDIR%"
+echo ========== %date% %time% ========== >> "%LOGDIR%\master.log"
+echo Iniciando Servidor (Backend)... >> "%LOGDIR%\master.log"
+echo Iniciando o Servidor (Backend)...
+start "Servidor Backend" "%~dp0start_backend.cmd"
 
 echo.
 echo Iniciando a Interface (Frontend)...
-start "Interface Frontend" cmd /k "cd frontend && npm run start-mobile"
+echo Iniciando a Interface (Frontend)... >> "%LOGDIR%\master.log"
+echo Iniciando a Interface (Frontend)...
+start "Interface Frontend" "%~dp0start_frontend.cmd"
 
 echo.
 echo Descobrindo o IP da sua rede Wi-Fi/Local...
@@ -29,6 +37,10 @@ timeout /t 10 /nobreak >nul
 
 echo.
 echo Abrindo o painel do administrador no navegador do computador...
+echo Abrindo o painel do administrador no navegador do computador...
+echo Logs gravados em: %LOGDIR%\
+echo Para acompanhar em tempo real (backend): powershell -Command "Get-Content -Path '%LOGDIR%\\backend.log' -Wait -Tail 50"
+echo Para acompanhar em tempo real (frontend): powershell -Command "Get-Content -Path '%LOGDIR%\\frontend.log' -Wait -Tail 50"
 start http://%LOCALIP%:4200/admin-secreto
 
 echo.

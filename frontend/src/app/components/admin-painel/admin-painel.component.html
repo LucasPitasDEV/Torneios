@@ -1,111 +1,174 @@
 <div class="container" *ngIf="db && torneio">
-  <div class="header-admin no-print">
-    <h1>Painel de Controle</h1>
-    <div style="display: flex; gap: 10px; align-items: center;">
-      <button class="btn-green" (click)="imprimirSumulas()" *ngIf="torneio.fase === 'grupos'">Imprimir Súmulas</button>
-      <button (click)="abrirCompartilhar()" style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(124,58,237,0.4);">&#128279; Compartilhar Tela do Espectador</button>
-    </div>
-  </div>
+   <div class="header-admin no-print">
+      <h1>Painel de Controle</h1>
+      <div style="display: flex; gap: 10px; align-items: center;">
+         <button class="btn-green" (click)="imprimirSumulas()" *ngIf="torneio.fase === 'grupos'">Imprimir
+            Súmulas</button>
+         <button (click)="abrirCompartilhar()"
+            style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(124,58,237,0.4);">&#128279;
+            Compartilhar Tela do Espectador</button>
+         <button (click)="abrirEditarRegras()"
+            style="background: linear-gradient(90deg,#059669,#10b981); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">📖 Editar Regras</button>
+      </div>
+   </div>
 
-  <div class="tabs no-print" style="display:flex; gap:10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px;">
-     <button *ngFor="let cat of db.categorias" 
-             [style.background-color]="cat.id === torneio.id ? 'var(--accent-blue)' : 'var(--surface-color)'"
-             [style.color]="cat.id === torneio.id ? '#fff' : 'var(--text-primary)'"
-             [style.border]="cat.id === torneio.id ? '1px solid var(--accent-blue)' : '1px solid var(--border-color)'"
-             (click)="setCategoria(cat.id)"
-             style="padding: 10px 20px; border-radius: 6px; cursor: pointer; white-space: nowrap; font-weight: bold;">
-       Categoria: {{cat.nome}}
-     </button>
-     <button (click)="novaCategoria()" style="padding: 10px 20px; border-radius: 6px; background: #444; color: white; border: 1px dashed #888; cursor: pointer; white-space: nowrap;">+ Nova Categoria</button>
-  </div>
+   <div class="tabs no-print"
+      style="display:flex; gap:10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px;">
+      <button *ngFor="let cat of db.categorias"
+         [style.background-color]="cat.id === torneio.id ? 'var(--accent-blue)' : 'var(--surface-color)'"
+         [style.color]="cat.id === torneio.id ? '#fff' : 'var(--text-primary)'"
+         [style.border]="cat.id === torneio.id ? '1px solid var(--accent-blue)' : '1px solid var(--border-color)'"
+         (click)="setCategoria(cat.id)"
+         style="padding: 10px 20px; border-radius: 6px; cursor: pointer; white-space: nowrap; font-weight: bold;">
+         Categoria: {{cat.nome}}
+      </button>
+      <button (click)="novaCategoria()"
+         style="padding: 10px 20px; border-radius: 6px; background: #444; color: white; border: 1px dashed #888; cursor: pointer; white-space: nowrap;">+
+         Nova Categoria</button>
+   </div>
 
-  <div class="sub-tabs no-print" style="display:flex; gap:10px; margin-bottom: 25px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-     <button [style.background-color]="abaAtiva === 'gerenciamento' ? 'var(--accent-blue)' : 'transparent'"
-             [style.color]="abaAtiva === 'gerenciamento' ? '#fff' : 'var(--text-secondary)'"
-             (click)="abaAtiva = 'gerenciamento'"
-             style="padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 1.05rem;">
-        ⚙️ Gerenciamento do Torneio
-     </button>
-     <button [style.background-color]="abaAtiva === 'auditoria' ? 'var(--accent-blue)' : 'transparent'"
-             [style.color]="abaAtiva === 'auditoria' ? '#fff' : 'var(--text-secondary)'"
-             (click)="abaAtiva = 'auditoria'"
-             style="padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 1.05rem;">
-        📋 Auditoria & Logs
-     </button>
-  </div>
+   <div class="sub-tabs no-print"
+      style="display:flex; gap:10px; margin-bottom: 25px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+      <button [style.background-color]="abaAtiva === 'gerenciamento' ? 'var(--accent-blue)' : 'transparent'"
+         [style.color]="abaAtiva === 'gerenciamento' ? '#fff' : 'var(--text-secondary)'"
+         (click)="abaAtiva = 'gerenciamento'"
+         style="padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 1.05rem;">
+         ⚙️ Gerenciamento do Torneio
+      </button>
+      <button [style.background-color]="abaAtiva === 'auditoria' ? 'var(--accent-blue)' : 'transparent'"
+         [style.color]="abaAtiva === 'auditoria' ? '#fff' : 'var(--text-secondary)'" (click)="abaAtiva = 'auditoria'"
+         style="padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 1.05rem;">
+         📋 Auditoria & Logs
+      </button>
+   </div>
 
-  <div *ngIf="abaAtiva === 'gerenciamento'">
-     <app-admin-inscricao *ngIf="torneio.fase === 'inscricao'" [torneio]="torneio"></app-admin-inscricao>
-     <app-admin-grupos *ngIf="torneio.fase === 'grupos'" [torneio]="torneio"></app-admin-grupos>
-     <app-admin-matamata *ngIf="torneio.fase === 'matamata'" [torneio]="torneio"></app-admin-matamata>
-  </div>
+   <div *ngIf="abaAtiva === 'gerenciamento'">
+      <app-admin-inscricao *ngIf="torneio.fase === 'inscricao'" [torneio]="torneio"></app-admin-inscricao>
+      <app-admin-grupos *ngIf="torneio.fase === 'grupos'" [torneio]="torneio"></app-admin-grupos>
+      <app-admin-matamata *ngIf="torneio.fase === 'matamata'" [torneio]="torneio"></app-admin-matamata>
+   </div>
 
-  <!-- Auditoria Logs -->
-  <div *ngIf="abaAtiva === 'auditoria'" class="no-print">
-     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: var(--surface-color); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
-       <h2 style="margin:0; color: var(--accent-blue);">📋 Auditoria e Logs de Todos os Torneios</h2>
-       <button (click)="baixarAuditoriaGeral()" style="background-color: var(--accent-blue); padding: 10px 20px; font-size: 0.95rem; font-weight: bold; border: none; color: white; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,120,255,0.3);">📥 Baixar Logs Geral (Todos os Torneios)</button>
-     </div>
+   <!-- Auditoria Logs -->
+   <div *ngIf="abaAtiva === 'auditoria'" class="no-print">
+      <div
+         style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: var(--surface-color); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
+         <h2 style="margin:0; color: var(--accent-blue);">📋 Auditoria e Logs de Todos os Torneios</h2>
+         <button (click)="baixarAuditoriaGeral()"
+            style="background-color: var(--accent-blue); padding: 10px 20px; font-size: 0.95rem; font-weight: bold; border: none; color: white; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,120,255,0.3);">📥
+            Baixar Logs Geral (Todos os Torneios)</button>
+      </div>
 
-     <!-- ATIVOS -->
-     <h3 style="color: var(--text-primary); border-bottom: 2px solid var(--accent-green); padding-bottom: 8px; margin-top: 25px;">🟢 Torneios em Andamento (Ativos)</h3>
-     <div class="card mb-4" *ngFor="let cat of db.categorias" style="margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 15px;">
-           <h3 style="margin: 0; color: var(--accent-green);">Categoria: {{cat.nome}}</h3>
-           <button (click)="baixarAuditoriaIndividual(cat)" style="background-color: var(--accent-green); padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border: none; color: white; border-radius: 6px; cursor: pointer;">📥 Baixar .CSV ({{cat.nome}})</button>
-        </div>
-        <div class="logs-container" style="max-height: 250px; overflow-y: auto; background: var(--surface-hover); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);">
-           <div class="log-item" *ngFor="let log of cat.logs" style="padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 15px; align-items: center;">
-             <span class="log-time" style="color: var(--accent-blue); font-size: 0.85rem; font-weight: bold; white-space: nowrap;">{{log.timestamp | date:'dd/MM/yyyy HH:mm:ss'}}</span>
-             <span class="log-msg" style="color: var(--text-primary); font-size: 0.95rem;">{{log.mensagem}}</span>
-           </div>
-           <div *ngIf="!cat.logs || cat.logs.length === 0" style="color: var(--text-secondary); text-align: center; font-size: 0.9rem;">Nenhum log registrado ainda.</div>
-        </div>
-     </div>
+      <!-- ATIVOS -->
+      <h3
+         style="color: var(--text-primary); border-bottom: 2px solid var(--accent-green); padding-bottom: 8px; margin-top: 25px;">
+         🟢 Torneios em Andamento (Ativos)</h3>
+      <div class="card mb-4" *ngFor="let cat of db.categorias" style="margin-bottom: 20px;">
+         <div
+            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 15px;">
+            <h3 style="margin: 0; color: var(--accent-green);">Categoria: {{cat.nome}}</h3>
+            <button (click)="baixarAuditoriaIndividual(cat)"
+               style="background-color: var(--accent-green); padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border: none; color: white; border-radius: 6px; cursor: pointer;">📥
+               Baixar .CSV ({{cat.nome}})</button>
+         </div>
+         <div class="logs-container"
+            style="max-height: 250px; overflow-y: auto; background: var(--surface-hover); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div class="log-item" *ngFor="let log of cat.logs"
+               style="padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 15px; align-items: center;">
+               <span class="log-time"
+                  style="color: var(--accent-blue); font-size: 0.85rem; font-weight: bold; white-space: nowrap;">{{log.timestamp
+                  | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+               <span class="log-msg" style="color: var(--text-primary); font-size: 0.95rem;">{{log.mensagem}}</span>
+            </div>
+            <div *ngIf="!cat.logs || cat.logs.length === 0"
+               style="color: var(--text-secondary); text-align: center; font-size: 0.9rem;">Nenhum log registrado ainda.
+            </div>
+         </div>
+      </div>
 
-     <!-- HISTORICO -->
-     <h3 style="color: var(--text-primary); border-bottom: 2px solid #ffaa00; padding-bottom: 8px; margin-top: 35px;">🏁 Torneios Finalizados (Histórico)</h3>
-     <div *ngIf="!db.historico || db.historico.length === 0" class="card mb-4" style="text-align: center; color: var(--text-secondary); padding: 20px;">
-        Nenhum torneio finalizado no histórico ainda.
-     </div>
-     <div class="card mb-4" *ngFor="let hist of db.historico" style="margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 15px;">
-           <div>
-              <h3 style="margin: 0; color: #ffaa00;">{{hist.nome}}</h3>
-              <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">Encerrado em: {{hist.dataTermino | date:'dd/MM/yyyy HH:mm'}}</div>
-           </div>
-           <button (click)="baixarAuditoriaIndividual(hist)" style="background-color: #ffaa00; padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border: none; color: #000; border-radius: 6px; cursor: pointer;">📥 Baixar .CSV ({{hist.nome}})</button>
-        </div>
-        <div class="logs-container" style="max-height: 250px; overflow-y: auto; background: var(--surface-hover); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);">
-           <div class="log-item" *ngFor="let log of hist.logs" style="padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 15px; align-items: center;">
-             <span class="log-time" style="color: var(--accent-blue); font-size: 0.85rem; font-weight: bold; white-space: nowrap;">{{log.timestamp | date:'dd/MM/yyyy HH:mm:ss'}}</span>
-             <span class="log-msg" style="color: var(--text-primary); font-size: 0.95rem;">{{log.mensagem}}</span>
-           </div>
-           <div *ngIf="!hist.logs || hist.logs.length === 0" style="color: var(--text-secondary); text-align: center; font-size: 0.9rem;">Nenhum log registrado.</div>
-        </div>
-     </div>
-  </div>
+      <!-- HISTORICO -->
+      <h3 style="color: var(--text-primary); border-bottom: 2px solid #ffaa00; padding-bottom: 8px; margin-top: 35px;">
+         🏁 Torneios Finalizados (Histórico)</h3>
+      <div *ngIf="!db.historico || db.historico.length === 0" class="card mb-4"
+         style="text-align: center; color: var(--text-secondary); padding: 20px;">
+         Nenhum torneio finalizado no histórico ainda.
+      </div>
+      <div class="card mb-4" *ngFor="let hist of db.historico" style="margin-bottom: 20px;">
+         <div
+            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 15px;">
+            <div>
+               <h3 style="margin: 0; color: #ffaa00;">{{hist.nome}}</h3>
+               <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">Encerrado em:
+                  {{hist.dataTermino | date:'dd/MM/yyyy HH:mm'}}</div>
+            </div>
+            <button (click)="baixarAuditoriaIndividual(hist)"
+               style="background-color: #ffaa00; padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border: none; color: #000; border-radius: 6px; cursor: pointer;">📥
+               Baixar .CSV ({{hist.nome}})</button>
+         </div>
+         <div class="logs-container"
+            style="max-height: 250px; overflow-y: auto; background: var(--surface-hover); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div class="log-item" *ngFor="let log of hist.logs"
+               style="padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 15px; align-items: center;">
+               <span class="log-time"
+                  style="color: var(--accent-blue); font-size: 0.85rem; font-weight: bold; white-space: nowrap;">{{log.timestamp
+                  | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+               <span class="log-msg" style="color: var(--text-primary); font-size: 0.95rem;">{{log.mensagem}}</span>
+            </div>
+            <div *ngIf="!hist.logs || hist.logs.length === 0"
+               style="color: var(--text-secondary); text-align: center; font-size: 0.9rem;">Nenhum log registrado.</div>
+         </div>
+      </div>
+   </div>
 
 </div>
 
+<!-- MODAL EDITAR REGRAS -->
+<div *ngIf="modalEditarRegras" class="modal-overlay no-print" (click)="modalEditarRegras = false"
+   style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;">
+   <div class="modal-edit-rules" (click)="$event.stopPropagation()"
+      style="background: #0f172a; border: 2px solid #10b981; border-radius: 12px; padding: 20px; max-width: 760px; width: 96%; color: #e6eef3;">
+      <h2 style="margin-top:0; color: #a7f3d0;">Editar Regras do Torneio</h2>
+      <p style="color: #94a3b8;">Edite o texto abaixo e clique em Salvar para atualizar as regras exibidas ao público.</p>
+      <textarea [(ngModel)]="regrasTexto" rows="12" style="width:100%; background:#071123; color:#e6eef3; border:1px solid #123; padding:10px; border-radius:6px; font-family: monospace;"></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+         <button (click)="modalEditarRegras=false" style="background:transparent; border:1px solid #334; color:#94a3b8; padding:8px 12px; border-radius:6px;">Cancelar</button>
+         <button (click)="salvarRegras()" style="background:#10b981; border:none; color:white; padding:8px 12px; border-radius:6px;">Salvar</button>
+      </div>
+   </div>
+</div>
+
 <!-- MODAL COMPARTILHAR ESPECTADOR -->
-<div *ngIf="modalCompartilhar" class="modal-overlay no-print" (click)="fecharCompartilhar($event)" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;">
-  <div class="modal-share-box" (click)="$event.stopPropagation()" style="background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #7c3aed; border-radius: 16px; padding: 35px 30px; max-width: 480px; width: 92%; text-align: center; box-shadow: 0 20px 60px rgba(124,58,237,0.4);">
-    <div style="font-size: 2.5rem; margin-bottom: 8px;">&#128279;</div>
-    <h2 style="color: #a78bfa; margin: 0 0 5px 0; font-size: 1.6rem;">Tela do Espectador</h2>
-    <p style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 25px 0;">Compartilhe o link abaixo com os atletas e o p&uacute;blico. Conecte o celular na mesma rede Wi-Fi.</p>
+<div *ngIf="modalCompartilhar" class="modal-overlay no-print" (click)="fecharCompartilhar($event)"
+   style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;">
+   <div class="modal-share-box" (click)="$event.stopPropagation()"
+      style="background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #7c3aed; border-radius: 16px; padding: 35px 30px; max-width: 480px; width: 92%; text-align: center; box-shadow: 0 20px 60px rgba(124,58,237,0.4);">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">&#128279;</div>
+      <h2 style="color: #a78bfa; margin: 0 0 5px 0; font-size: 1.6rem;">Tela do Espectador</h2>
+      <p style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 25px 0;">Compartilhe o link abaixo com os atletas e o
+         p&uacute;blico. Conecte o celular na mesma rede Wi-Fi.</p>
 
-    <!-- QR CODE -->
-    <div style="background: white; border-radius: 12px; padding: 15px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(124,58,237,0.3);">
-      <img [src]="qrCodeUrl" alt="QR Code Espectador" width="200" height="200" style="display: block;">
-    </div>
+      <!-- QR CODE -->
+      <div
+         style="background: white; border-radius: 12px; padding: 15px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(124,58,237,0.3);">
+         <img [src]="qrCodeUrl" alt="QR Code Espectador" width="200" height="200" style="display: block;">
+      </div>
 
-    <!-- LINK -->
-    <div style="background: rgba(255,255,255,0.05); border: 1px solid #7c3aed; border-radius: 8px; padding: 12px 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; justify-content: space-between;">
-      <span style="color: #e2e8f0; font-size: 0.95rem; word-break: break-all; text-align: left;">{{linkEspectador}}</span>
-      <button (click)="copiarLink()" style="background: #7c3aed; border: none; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap; font-size: 0.85rem; font-weight: bold;">{{linkCopiado ? '&#10003; Copiado!' : '&#128203; Copiar'}}</button>
-    </div>
+      <!-- LINK -->
+      <div
+         style="background: rgba(255,255,255,0.05); border: 1px solid #7c3aed; border-radius: 8px; padding: 12px 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; justify-content: space-between;">
+         <span
+            style="color: #e2e8f0; font-size: 0.95rem; word-break: break-all; text-align: left;">{{linkEspectador}}</span>
+         <button (click)="copiarLink()"
+            style="background: #7c3aed; border: none; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap; font-size: 0.85rem; font-weight: bold;">{{linkCopiado
+            ? '&#10003; Copiado!' : '&#128203; Copiar'}}</button>
+      </div>
 
-    <button (click)="modalCompartilhar = false" style="width: 100%; padding: 12px; background: #7c3aed; border: none; color: white; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: bold; box-shadow: 0 4px 15px rgba(124,58,237,0.4);">Fechar</button>
-  </div>
+      <!-- WHATSAPP -->
+      <a [href]="whatsappUrl" target="_blank"
+         style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 13px; background: #25d366; border-radius: 8px; color: white; font-weight: bold; font-size: 1rem; text-decoration: none; margin-bottom: 12px; box-shadow: 0 4px 15px rgba(37,211,102,0.35);">
+         <span style="font-size: 1.3rem;">&#128602;</span> Enviar pelo WhatsApp
+      </a>
+
+      <button (click)="modalCompartilhar = false"
+         style="width: 100%; padding: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #94a3b8; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: bold;">Fechar</button>
+   </div>
 </div>

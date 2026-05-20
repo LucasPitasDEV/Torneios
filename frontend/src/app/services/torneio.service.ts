@@ -13,6 +13,11 @@ export class TorneioService {
     return `http://${host}:3000/api/torneio`;
   }
   
+  private get rulesUrl(): string {
+    const host = window.location.hostname || 'localhost';
+    return `http://${host}:3000/api/rules`;
+  }
+  
   public dbSubject = new BehaviorSubject<BancoDeDados | null>(null);
   public db$ = this.dbSubject.asObservable();
   
@@ -125,6 +130,20 @@ export class TorneioService {
       this.dbSubject.next(db);
       this.atualizarTorneioSubject(db);
     });
+  }
+
+  getRules(): Observable<string> {
+    return this.http.get(this.rulesUrl, { responseType: 'text' });
+  }
+
+  saveRules(content: string): Observable<any> {
+    const headers = { 'X-Admin-Token': 'AdminTorneio123' };
+    return this.http.post(this.rulesUrl, { content }, { headers });
+  }
+
+  archiveLogs(torneioId: string, torneioNome: string, logs: any[]): Observable<any> {
+    const headers = { 'X-Admin-Token': 'AdminTorneio123' };
+    return this.http.post(`${this.apiUrl.replace('/api/torneio', '')}/logs/archive`, { torneioId, torneioNome, logs }, { headers });
   }
 
   getCategoriaAtiva(): Torneio | null {
@@ -506,6 +525,13 @@ export class TorneioService {
     }
 
     db.historico.push(copiaHistorico);
+
+    // Arquivar logs antes de resetar
+    const logsParaArquivar = JSON.parse(JSON.stringify(cat.logs || []));
+    this.archiveLogs(cat.id, cat.nome, logsParaArquivar).subscribe({
+      next: () => console.log(`Logs de ${cat.nome} arquivados com sucesso.`),
+      error: (err) => console.error(`Erro ao arquivar logs de ${cat.nome}:`, err)
+    });
 
     // Resetar apenas a categoria ativa
     cat.fase = 'inscricao';

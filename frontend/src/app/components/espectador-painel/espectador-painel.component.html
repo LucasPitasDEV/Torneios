@@ -181,46 +181,20 @@
            <p style="margin: 2px 0; font-size: 0.9rem">🥉 Bronze: {{hist.bronzeSecundarioNome || 'Não definido'}}</p>
          </div>
          
-         <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0;">Total de inscritos: {{hist.atletas?.length || 0}}</p>
+         <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0;">Total de inscritos: {{ (hist.atletas && hist.atletas.length) || 0 }}</p>
       </div>
     </div>
 
     <!-- ABA REGRAS -->
     <div *ngIf="abaAtiva === 'regras'">
-      <h2 style="color: var(--accent-blue)">📖 Regras Oficiais (Resumo)</h2>
-      
+      <h2 style="color: var(--accent-blue)">📖 Regras (Personalizáveis)</h2>
       <div class="card mt-4" style="text-align: left; line-height: 1.6;">
-         <h3 style="color: var(--text-primary); margin-top:0;">Pontuação de um Set</h3>
-         <ul style="padding-left: 20px;">
-           <li>Um set é vencido pelo jogador que primeiro atingir <strong>11 pontos</strong>.</li>
-           <li>Se ambos atingirem 10 pontos (empate), o set será vencido pelo jogador que conseguir uma vantagem de <strong>2 pontos</strong> (ex: 12-10, 15-13).</li>
-         </ul>
-
-         <h3 style="color: var(--text-primary);">A Partida</h3>
-         <ul style="padding-left: 20px;">
-           <li>A fase de grupos é disputada em "Melhor de 3 sets" (vence quem ganhar 2 sets).</li>
-           <li>O mata-mata é disputado em "Melhor de 5 sets" (vence quem ganhar 3 sets).</li>
-         </ul>
-
-         <h3 style="color: var(--text-primary);">Serviço (Saque)</h3>
-         <ul style="padding-left: 20px;">
-           <li>A bola deve ser lançada para cima, no mínimo 16 cm, sem qualquer efeito.</li>
-           <li>O direito de sacar muda a cada <strong>2 pontos</strong> (independentemente de quem os marcou).</li>
-           <li>A partir do placar de 10-10, o serviço muda a cada <strong>1 ponto</strong> conquistado.</li>
-         </ul>
-
-         <h3 style="color: var(--text-primary);">Desempate na Tabela</h3>
-         <p>Caso haja empate entre dois ou mais atletas na fase de grupos, a ordem de desempate adotada por este sistema é:</p>
-         <ol style="padding-left: 20px;">
-           <li>Vitórias Totais</li>
-           <li>Confronto Direto</li>
-           <li>Saldo de Sets (Sets Ganhos - Sets Perdidos)</li>
-           <li>Razão de Sets (Sets Ganhos / Sets Perdidos)</li>
-           <li>Saldo de Pontos (Pontos Feitos - Pontos Sofridos)</li>
-         </ol>
-         <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 10px;">
-            Fonte oficial: <a href="https://www.usatt.org/rules-of-table-tennis" target="_blank" style="color: var(--accent-blue);">USA Table Tennis / Federação Internacional</a>
-         </p>
+         <div *ngIf="regrasTexto && regrasTexto.length > 0" style="white-space: pre-wrap;">
+            {{regrasTexto}}
+         </div>
+         <div *ngIf="!regrasTexto || regrasTexto.length === 0" style="color: var(--text-secondary);">
+            Regras oficiais não encontradas. Use o painel de administração para adicionar regras personalizadas.
+         </div>
       </div>
     </div>
 

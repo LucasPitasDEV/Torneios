@@ -6,11 +6,12 @@ import { Subscription } from 'rxjs';
 import { AdminInscricaoComponent } from './admin-inscricao/admin-inscricao.component';
 import { AdminGruposComponent } from './admin-grupos/admin-grupos.component';
 import { AdminMatamataComponent } from './admin-matamata/admin-matamata.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-painel',
   standalone: true,
-  imports: [CommonModule, AdminInscricaoComponent, AdminGruposComponent, AdminMatamataComponent],
+  imports: [CommonModule, FormsModule, AdminInscricaoComponent, AdminGruposComponent, AdminMatamataComponent],
   templateUrl: './admin-painel.component.html',
   styleUrl: './admin-painel.component.css',
   encapsulation: ViewEncapsulation.None
@@ -26,9 +27,12 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
   modalCompartilhar = false;
   linkEspectador = '';
   qrCodeUrl = '';
+  whatsappUrl = '';
+  modalEditarRegras = false;
+  regrasTexto = '';
   linkCopiado = false;
 
-  constructor(public torneioService: TorneioService) {}
+  constructor(public torneioService: TorneioService) { }
 
   ngOnInit(): void {
     this.subDb = this.torneioService.db$.subscribe(db => this.db = db);
@@ -42,14 +46,14 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
   }
 
   setCategoria(id: string) {
-      this.torneioService.selecionarCategoria(id);
+    this.torneioService.selecionarCategoria(id);
   }
 
   novaCategoria() {
-      const nome = prompt("Digite o nome da nova categoria (ex: Iniciantes):");
-      if (nome && nome.trim()) {
-          this.torneioService.criarCategoria(nome.trim());
-      }
+    const nome = prompt("Digite o nome da nova categoria (ex: Iniciantes):");
+    if (nome && nome.trim()) {
+      this.torneioService.criarCategoria(nome.trim());
+    }
   }
 
   imprimirSumulas(): void {
@@ -64,7 +68,7 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
       const msg = log.mensagem.replace(/"/g, '""');
       csv += `"${d}","${log.tipo}","${msg}"\n`;
     });
-    
+
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -78,29 +82,29 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
   baixarAuditoriaGeral(): void {
     if (!this.db) return;
     let csv = 'Torneio/Categoria,Data/Hora,Tipo,Mensagem\n';
-    
+
     if (this.db.categorias) {
-        this.db.categorias.forEach(cat => {
-            if (cat.logs) {
-                cat.logs.forEach(log => {
-                    const d = new Date(log.timestamp).toLocaleString();
-                    const msg = log.mensagem.replace(/"/g, '""');
-                    csv += `"${cat.nome} (Ativo)","${d}","${log.tipo}","${msg}"\n`;
-                });
-            }
-        });
+      this.db.categorias.forEach(cat => {
+        if (cat.logs) {
+          cat.logs.forEach(log => {
+            const d = new Date(log.timestamp).toLocaleString();
+            const msg = log.mensagem.replace(/"/g, '""');
+            csv += `"${cat.nome} (Ativo)","${d}","${log.tipo}","${msg}"\n`;
+          });
+        }
+      });
     }
 
     if (this.db.historico) {
-        this.db.historico.forEach(hist => {
-            if (hist.logs) {
-                hist.logs.forEach(log => {
-                    const d = new Date(log.timestamp).toLocaleString();
-                    const msg = log.mensagem.replace(/"/g, '""');
-                    csv += `"${hist.nome} (Finalizado)","${d}","${log.tipo}","${msg}"\n`;
-                });
-            }
-        });
+      this.db.historico.forEach(hist => {
+        if (hist.logs) {
+          hist.logs.forEach(log => {
+            const d = new Date(log.timestamp).toLocaleString();
+            const msg = log.mensagem.replace(/"/g, '""');
+            csv += `"${hist.nome} (Finalizado)","${d}","${log.tipo}","${msg}"\n`;
+          });
+        }
+      });
     }
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -113,6 +117,7 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
     document.body.removeChild(link);
   }
 
+  // abrirCompartilhar(): void {
   abrirCompartilhar(): void {
     const host = window.location.hostname || 'localhost';
     const port = window.location.port || '4200';
@@ -120,6 +125,9 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
     const encoded = encodeURIComponent(this.linkEspectador);
     this.qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encoded}`;
     this.linkCopiado = false;
+    // Prepara link para WhatsApp com mensagem curta e o link
+    const message = encodeURIComponent(`Acesse a Tela do Espectador: ${this.linkEspectador}`);
+    this.whatsappUrl = `https://wa.me/?text=${message}`;
     this.modalCompartilhar = true;
   }
 
@@ -127,6 +135,22 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
     if ((event.target as HTMLElement).classList.contains('modal-overlay')) {
       this.modalCompartilhar = false;
     }
+  }
+
+  abrirEditarRegras(): void {
+    this.modalEditarRegras = true;
+    this.torneioService.getRules().subscribe({ next: txt => this.regrasTexto = txt || '', error: () => this.regrasTexto = '' });
+  }
+
+  salvarRegras(): void {
+    this.torneioService.saveRules(this.regrasTexto).subscribe({
+      next: () => { this.modalEditarRegras = false; },
+      error: (err) => {
+        console.error('Erro ao salvar regras:', err);
+        const msg = err && err.error && err.error.erro ? err.error.erro : (err.message || err.statusText || 'Erro desconhecido');
+        alert('Erro ao salvar regras: ' + msg);
+      }
+    });
   }
 
   copiarLink(): void {

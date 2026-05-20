@@ -1,0 +1,55 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dados de Testes
+torneio_data.json
+backend/torneio_data.json
+
+# Logs e Arquivos Arquivados
+backend/logs/
+logs/
+
+# Regras Personalizadas
+backend/rules/custom_rules.md
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+backend/dist/
+frontend/dist/
+frontend/build/
+frontend/.angular/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.sublime-workspace
+*.sublime-project
+
+# Sistema
+.DS_Store
+Thumbs.db
+.desktop.ini
+
+# Temp files
+*.tmp
+*.temp
+*~
+
+# Cache
+.cache/
+.eslintcache
+
+# Variáveis sensíveis
+AdminTorneio123
+*.key
+*.pem

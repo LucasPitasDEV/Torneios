@@ -15,9 +15,9 @@
       "chaveSecundaria": [],
       "logs": [
         {
-          "timestamp": "2026-01-01T00:00:00.000Z",
+          "timestamp": "2026-05-20T12:47:07.762Z",
           "tipo": "criacao",
-          "mensagem": "Sistema iniciado. Categoria Série A/B criada."
+          "mensagem": "Categoria Série A/B recomeçada."
         }
       ]
     },
@@ -43,5 +43,968 @@
       ]
     }
   ],
-  "historico": []
+  "historico": [
+    {
+      "id": "categoria_1",
+      "nome": "Série A/B",
+      "config": {
+        "tamanhoDoGrupo": 4,
+        "formatoGrupos": "MD5",
+        "formatoMataMata": "MD5"
+      },
+      "fase": "finalizado",
+      "atletas": [
+        {
+          "id": "nwa8rn2",
+          "nome": "Valdeir"
+        },
+        {
+          "id": "sb9l06m",
+          "nome": "Robert"
+        },
+        {
+          "id": "mtd9x3e",
+          "nome": "Jr"
+        },
+        {
+          "id": "lj4vvyh",
+          "nome": "Julio"
+        },
+        {
+          "id": "hcl71be",
+          "nome": "Luan"
+        },
+        {
+          "id": "rdf48p3",
+          "nome": "Gustavo"
+        },
+        {
+          "id": "kjcxebm",
+          "nome": "Ricardo"
+        },
+        {
+          "id": "5pmgccr",
+          "nome": "Frattini"
+        },
+        {
+          "id": "9s925oq",
+          "nome": "Mauricio"
+        },
+        {
+          "id": "m1tygt7",
+          "nome": "Lucas Pitas"
+        },
+        {
+          "id": "zkujkip",
+          "nome": "Gustavo de Lazari"
+        },
+        {
+          "id": "ewncmgd",
+          "nome": "Murilo Andrade"
+        },
+        {
+          "id": "3rmmyou",
+          "nome": "Rafael Andrade"
+        },
+        {
+          "id": "8jivfcy",
+          "nome": "Maycon Andrade"
+        },
+        {
+          "id": "nstyrgv",
+          "nome": "Samuel Martins"
+        },
+        {
+          "id": "4w70v7t",
+          "nome": "Rodrigo"
+        },
+        {
+          "id": "whdmli7",
+          "nome": "Débora"
+        },
+        {
+          "id": "5zylcus",
+          "nome": "Joãozinho"
+        },
+        {
+          "id": "e3f952d",
+          "nome": "Gustavo acenj"
+        }
+      ],
+      "grupos": [
+        {
+          "id": "01yrl0e",
+          "nome": "Grupo A",
+          "atletasIds": [
+            "mtd9x3e",
+            "hcl71be",
+            "4w70v7t",
+            "5pmgccr"
+          ],
+          "jogos": [
+            {
+              "id": "4tuu5yn",
+              "fase": "grupos",
+              "atleta1Id": "mtd9x3e",
+              "atleta2Id": "hcl71be",
+              "arbitroId": "5pmgccr",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "6755yzs",
+              "fase": "grupos",
+              "atleta1Id": "mtd9x3e",
+              "atleta2Id": "4w70v7t",
+              "arbitroId": "hcl71be",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "18w4tkh",
+              "fase": "grupos",
+              "atleta1Id": "mtd9x3e",
+              "atleta2Id": "5pmgccr",
+              "arbitroId": "4w70v7t",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "wlu1mo0",
+              "fase": "grupos",
+              "atleta1Id": "hcl71be",
+              "atleta2Id": "4w70v7t",
+              "arbitroId": "mtd9x3e",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "q20rcju",
+              "fase": "grupos",
+              "atleta1Id": "hcl71be",
+              "atleta2Id": "5pmgccr",
+              "arbitroId": "4w70v7t",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "dxo7w81",
+              "fase": "grupos",
+              "atleta1Id": "4w70v7t",
+              "atleta2Id": "5pmgccr",
+              "arbitroId": "hcl71be",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            }
+          ]
+        },
+        {
+          "id": "6irvly3",
+          "nome": "Grupo B",
+          "atletasIds": [
+            "nstyrgv",
+            "sb9l06m",
+            "kjcxebm",
+            "5zylcus"
+          ],
+          "jogos": [
+            {
+              "id": "ol3n6b4",
+              "fase": "grupos",
+              "atleta1Id": "nstyrgv",
+              "atleta2Id": "sb9l06m",
+              "arbitroId": "5zylcus",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "judnh8e",
+              "fase": "grupos",
+              "atleta1Id": "nstyrgv",
+              "atleta2Id": "kjcxebm",
+              "arbitroId": "sb9l06m",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "5zb7hh6",
+              "fase": "grupos",
+              "atleta1Id": "nstyrgv",
+              "atleta2Id": "5zylcus",
+              "arbitroId": "kjcxebm",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "bdxntu4",
+              "fase": "grupos",
+              "atleta1Id": "sb9l06m",
+              "atleta2Id": "kjcxebm",
+              "arbitroId": "nstyrgv",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "34cwmgd",
+              "fase": "grupos",
+              "atleta1Id": "sb9l06m",
+              "atleta2Id": "5zylcus",
+              "arbitroId": "kjcxebm",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "h7c1m7d",
+              "fase": "grupos",
+              "atleta1Id": "kjcxebm",
+              "atleta2Id": "5zylcus",
+              "arbitroId": "sb9l06m",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            }
+          ]
+        },
+        {
+          "id": "lvh2pmz",
+          "nome": "Grupo C",
+          "atletasIds": [
+            "zkujkip",
+            "3rmmyou",
+            "rdf48p3",
+            "lj4vvyh"
+          ],
+          "jogos": [
+            {
+              "id": "xwkyg2b",
+              "fase": "grupos",
+              "atleta1Id": "zkujkip",
+              "atleta2Id": "3rmmyou",
+              "arbitroId": "lj4vvyh",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "6fpbmp0",
+              "fase": "grupos",
+              "atleta1Id": "zkujkip",
+              "atleta2Id": "rdf48p3",
+              "arbitroId": "3rmmyou",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "6sy1q90",
+              "fase": "grupos",
+              "atleta1Id": "zkujkip",
+              "atleta2Id": "lj4vvyh",
+              "arbitroId": "rdf48p3",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "3a9r350",
+              "fase": "grupos",
+              "atleta1Id": "3rmmyou",
+              "atleta2Id": "rdf48p3",
+              "arbitroId": "zkujkip",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "pyxf2lq",
+              "fase": "grupos",
+              "atleta1Id": "3rmmyou",
+              "atleta2Id": "lj4vvyh",
+              "arbitroId": "rdf48p3",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "tnlwskc",
+              "fase": "grupos",
+              "atleta1Id": "rdf48p3",
+              "atleta2Id": "lj4vvyh",
+              "arbitroId": "3rmmyou",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            }
+          ]
+        },
+        {
+          "id": "zily7tk",
+          "nome": "Grupo D",
+          "atletasIds": [
+            "whdmli7",
+            "m1tygt7",
+            "ewncmgd",
+            "9s925oq"
+          ],
+          "jogos": [
+            {
+              "id": "befr111",
+              "fase": "grupos",
+              "atleta1Id": "whdmli7",
+              "atleta2Id": "m1tygt7",
+              "arbitroId": "9s925oq",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "f8ubak3",
+              "fase": "grupos",
+              "atleta1Id": "whdmli7",
+              "atleta2Id": "ewncmgd",
+              "arbitroId": "m1tygt7",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "t8jenyg",
+              "fase": "grupos",
+              "atleta1Id": "whdmli7",
+              "atleta2Id": "9s925oq",
+              "arbitroId": "ewncmgd",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "2tqtidi",
+              "fase": "grupos",
+              "atleta1Id": "m1tygt7",
+              "atleta2Id": "ewncmgd",
+              "arbitroId": "whdmli7",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "495i64l",
+              "fase": "grupos",
+              "atleta1Id": "m1tygt7",
+              "atleta2Id": "9s925oq",
+              "arbitroId": "ewncmgd",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "frtlfvq",
+              "fase": "grupos",
+              "atleta1Id": "ewncmgd",
+              "atleta2Id": "9s925oq",
+              "arbitroId": "m1tygt7",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            }
+          ]
+        },
+        {
+          "id": "rbf9mlw",
+          "nome": "Grupo E",
+          "atletasIds": [
+            "nwa8rn2",
+            "e3f952d",
+            "8jivfcy"
+          ],
+          "jogos": [
+            {
+              "id": "7tq9msk",
+              "fase": "grupos",
+              "atleta1Id": "nwa8rn2",
+              "atleta2Id": "e3f952d",
+              "arbitroId": "8jivfcy",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "dre2ikz",
+              "fase": "grupos",
+              "atleta1Id": "nwa8rn2",
+              "atleta2Id": "8jivfcy",
+              "arbitroId": "e3f952d",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            },
+            {
+              "id": "605qrky",
+              "fase": "grupos",
+              "atleta1Id": "e3f952d",
+              "atleta2Id": "8jivfcy",
+              "arbitroId": "nwa8rn2",
+              "setAtleta1": 0,
+              "setAtleta2": 0,
+              "encerrado": false
+            }
+          ]
+        }
+      ],
+      "chavePrincipal": [
+        {
+          "id": "rhb77la",
+          "fase": "matamata_principal",
+          "atleta1Id": "BYE",
+          "atleta2Id": "nwa8rn2",
+          "setAtleta1": 0,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "nwa8rn2",
+          "isFinal": false
+        },
+        {
+          "id": "u9z6tvo",
+          "fase": "matamata_principal",
+          "atleta1Id": "3rmmyou",
+          "atleta2Id": "m1tygt7",
+          "setAtleta1": 2,
+          "setAtleta2": 3,
+          "encerrado": true,
+          "vencedorId": "m1tygt7",
+          "isFinal": false,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "uimwnjx",
+          "fase": "matamata_principal",
+          "atleta1Id": "hcl71be",
+          "atleta2Id": "nstyrgv",
+          "setAtleta1": 1,
+          "setAtleta2": 3,
+          "encerrado": true,
+          "vencedorId": "nstyrgv",
+          "isFinal": false,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "p1w09zn",
+          "fase": "matamata_principal",
+          "atleta1Id": "BYE",
+          "atleta2Id": "whdmli7",
+          "setAtleta1": 0,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "whdmli7",
+          "isFinal": false
+        },
+        {
+          "id": "ov9pkme",
+          "fase": "matamata_principal",
+          "atleta1Id": "BYE",
+          "atleta2Id": "BYE",
+          "setAtleta1": 0,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "BYE",
+          "isFinal": false
+        },
+        {
+          "id": "jbpy0x4",
+          "fase": "matamata_principal",
+          "atleta1Id": "zkujkip",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "zkujkip",
+          "isFinal": false
+        },
+        {
+          "id": "hg5ktja",
+          "fase": "matamata_principal",
+          "atleta1Id": "sb9l06m",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "sb9l06m",
+          "isFinal": false
+        },
+        {
+          "id": "fpr3vo1",
+          "fase": "matamata_principal",
+          "atleta1Id": "e3f952d",
+          "atleta2Id": "mtd9x3e",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "e3f952d",
+          "isFinal": false,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "bdaq7cv",
+          "fase": "matamata_principal",
+          "atleta1Id": "nwa8rn2",
+          "atleta2Id": "m1tygt7",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "nwa8rn2",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "7y6ai2v",
+          "fase": "matamata_principal",
+          "atleta1Id": "nstyrgv",
+          "atleta2Id": "whdmli7",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "nstyrgv",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "55h5roh",
+          "fase": "matamata_principal",
+          "atleta1Id": "zkujkip",
+          "atleta2Id": "sb9l06m",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "zkujkip",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "g78qg69",
+          "fase": "matamata_principal",
+          "atleta1Id": "e3f952d",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "e3f952d"
+        },
+        {
+          "id": "eu4fidz",
+          "fase": "matamata_principal",
+          "atleta1Id": "nwa8rn2",
+          "atleta2Id": "nstyrgv",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "nwa8rn2",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "jjrn1f3",
+          "fase": "matamata_principal",
+          "atleta1Id": "zkujkip",
+          "atleta2Id": "e3f952d",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "zkujkip",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "9t0s4n4",
+          "fase": "matamata_principal",
+          "atleta1Id": "nstyrgv",
+          "atleta2Id": "e3f952d",
+          "setAtleta1": 3,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "nstyrgv",
+          "isTerceiroLugar": true,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "a4lh0fc",
+          "fase": "matamata_principal",
+          "atleta1Id": "nwa8rn2",
+          "atleta2Id": "zkujkip",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "nwa8rn2",
+          "isFinal": true,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        }
+      ],
+      "chaveSecundaria": [
+        {
+          "id": "xw0yrg6",
+          "fase": "matamata_secundario",
+          "atleta1Id": "BYE",
+          "atleta2Id": "8jivfcy",
+          "setAtleta1": 0,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "8jivfcy",
+          "isFinal": false
+        },
+        {
+          "id": "b04szwh",
+          "fase": "matamata_secundario",
+          "atleta1Id": "5pmgccr",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "5pmgccr",
+          "isFinal": false
+        },
+        {
+          "id": "ywehaw0",
+          "fase": "matamata_secundario",
+          "atleta1Id": "BYE",
+          "atleta2Id": "BYE",
+          "setAtleta1": 0,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "BYE",
+          "isFinal": false
+        },
+        {
+          "id": "chmmhza",
+          "fase": "matamata_secundario",
+          "atleta1Id": "BYE",
+          "atleta2Id": "BYE",
+          "setAtleta1": 0,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "BYE",
+          "isFinal": false
+        },
+        {
+          "id": "mkvord9",
+          "fase": "matamata_secundario",
+          "atleta1Id": "5zylcus",
+          "atleta2Id": "kjcxebm",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "5zylcus",
+          "isFinal": false,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "i0ni7jm",
+          "fase": "matamata_secundario",
+          "atleta1Id": "9s925oq",
+          "atleta2Id": "4w70v7t",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "9s925oq",
+          "isFinal": false,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "1rovv3x",
+          "fase": "matamata_secundario",
+          "atleta1Id": "rdf48p3",
+          "atleta2Id": "lj4vvyh",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "rdf48p3",
+          "isFinal": false,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "c7naw64",
+          "fase": "matamata_secundario",
+          "atleta1Id": "ewncmgd",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "ewncmgd",
+          "isFinal": false
+        },
+        {
+          "id": "6aw4zdu",
+          "fase": "matamata_secundario",
+          "atleta1Id": "8jivfcy",
+          "atleta2Id": "5pmgccr",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "8jivfcy",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "2gs0ild",
+          "fase": "matamata_secundario",
+          "atleta1Id": "5zylcus",
+          "atleta2Id": "9s925oq",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "5zylcus",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "zrsot6k",
+          "fase": "matamata_secundario",
+          "atleta1Id": "rdf48p3",
+          "atleta2Id": "ewncmgd",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "rdf48p3",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "wmmz9af",
+          "fase": "matamata_secundario",
+          "atleta1Id": "8jivfcy",
+          "atleta2Id": "5zylcus",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "8jivfcy",
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        },
+        {
+          "id": "4wxpdlw",
+          "fase": "matamata_secundario",
+          "atleta1Id": "rdf48p3",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "rdf48p3"
+        },
+        {
+          "id": "h823avi",
+          "fase": "matamata_secundario",
+          "atleta1Id": "5zylcus",
+          "atleta2Id": "BYE",
+          "setAtleta1": 1,
+          "setAtleta2": 0,
+          "encerrado": true,
+          "vencedorId": "5zylcus",
+          "isTerceiroLugar": true
+        },
+        {
+          "id": "7ycdksu",
+          "fase": "matamata_secundario",
+          "atleta1Id": "8jivfcy",
+          "atleta2Id": "rdf48p3",
+          "setAtleta1": 3,
+          "setAtleta2": 1,
+          "encerrado": true,
+          "vencedorId": "8jivfcy",
+          "isFinal": true,
+          "parciais": [],
+          "pontosTotaisA1": 0,
+          "pontosTotaisA2": 0
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-05-20T12:47:03.025Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Maycon Andrade."
+        },
+        {
+          "timestamp": "2026-05-20T12:47:00.982Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Valdeir."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:58.336Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x0. Vencedor: Samuel Martins."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:54.984Z",
+          "tipo": "fase",
+          "mensagem": "Nova rodada gerada para a Chave A."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:54.145Z",
+          "tipo": "fase",
+          "mensagem": "Nova rodada gerada para a Chave B."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:52.854Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Maycon Andrade."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:51.014Z",
+          "tipo": "fase",
+          "mensagem": "Nova rodada gerada para a Chave B."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:50.038Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Gustavo de Lazari."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:46.302Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Valdeir."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:43.854Z",
+          "tipo": "fase",
+          "mensagem": "Nova rodada gerada para a Chave A."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:42.141Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Gustavo."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:39.587Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Maycon Andrade."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:38.557Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Joãozinho."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:34.210Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Gustavo de Lazari."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:31.892Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Samuel Martins."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:30.907Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Valdeir."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:24.389Z",
+          "tipo": "fase",
+          "mensagem": "Nova rodada gerada para a Chave A."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:23.321Z",
+          "tipo": "fase",
+          "mensagem": "Nova rodada gerada para a Chave B."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:21.138Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Gustavo acenj."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:17.336Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Gustavo."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:13.744Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Mauricio."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:10.453Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 3x1. Vencedor: Joãozinho."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:05.939Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 1x3. Vencedor: Samuel Martins."
+        },
+        {
+          "timestamp": "2026-05-20T12:46:01.037Z",
+          "tipo": "placar",
+          "mensagem": "Placar registrado: 2x3. Vencedor: Lucas Pitas."
+        },
+        {
+          "timestamp": "2026-05-20T12:45:55.795Z",
+          "tipo": "fase",
+          "mensagem": "Fase de Mata-Mata gerada. Ouro: 10 atletas. Prata: 9 atletas."
+        },
+        {
+          "timestamp": "2026-05-17T23:53:00.347Z",
+          "tipo": "fase",
+          "mensagem": "Fase de Grupos iniciada com formato MD5."
+        },
+        {
+          "timestamp": "2026-05-17T23:52:48.405Z",
+          "tipo": "importacao",
+          "mensagem": "19 atletas importados em lote."
+        },
+        {
+          "timestamp": "2026-01-01T00:00:00.000Z",
+          "tipo": "criacao",
+          "mensagem": "Sistema iniciado. Categoria Série A/B criada."
+        }
+      ],
+      "dataTermino": "2026-05-20T12:47:07.761Z",
+      "ouroPrincipalId": "nwa8rn2",
+      "ouroPrincipalNome": "Valdeir",
+      "prataPrincipalId": "zkujkip",
+      "prataPrincipalNome": "Gustavo de Lazari",
+      "bronzePrincipalId": "nstyrgv",
+      "bronzePrincipalNome": "Samuel Martins",
+      "ouroSecundarioId": "8jivfcy",
+      "ouroSecundarioNome": "Maycon Andrade",
+      "prataSecundarioId": "rdf48p3",
+      "prataSecundarioNome": "Gustavo",
+      "bronzeSecundarioId": "5zylcus",
+      "bronzeSecundarioNome": "Joãozinho"
+    }
+  ]
 }

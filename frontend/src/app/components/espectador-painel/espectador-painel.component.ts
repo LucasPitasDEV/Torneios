@@ -23,6 +23,7 @@ export class EspectadorPainelComponent implements OnInit, OnDestroy {
   celebracao: { show: boolean, vencedorNome: string, placar: string } = { show: false, vencedorNome: '', placar: '' };
   ultimoLogTimestamp: string | null = null;
   timerCelebracao: any = null;
+  regrasTexto: string = '';
 
   constructor(public torneioService: TorneioService) {}
 
@@ -50,6 +51,12 @@ export class EspectadorPainelComponent implements OnInit, OnDestroy {
         }
     });
     this.torneioService.iniciarPolling(5000).subscribe();
+
+    // Carregar regras personalizadas (se existirem)
+    this.torneioService.getRules().subscribe({
+      next: (txt) => this.regrasTexto = txt || '',
+      error: () => this.regrasTexto = ''
+    });
   }
 
   ngOnDestroy(): void {
