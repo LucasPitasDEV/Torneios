@@ -69,6 +69,16 @@ export interface Torneio {
 export interface BancoDeDados {
   categorias: Torneio[];
   historico: Torneio[];
+  identidade?: IdentidadeClube;
+}
+
+export interface IdentidadeClube {
+  nomeClube: string;
+  slogan: string;
+  logoUrl: string;
+  bannerUrl: string;
+  corPrimaria: string;
+  corSecundaria: string;
 }
 
 export interface LinhaClassificacao {

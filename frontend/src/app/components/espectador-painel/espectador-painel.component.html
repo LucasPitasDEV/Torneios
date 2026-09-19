@@ -1,7 +1,16 @@
-<div class="espectador-container" *ngIf="torneio && db">
+<div class="espectador-container" *ngIf="torneio && db"
+  [style.--accent-blue]="torneioService.identidade.corPrimaria"
+  [style.--accent-green]="torneioService.identidade.corSecundaria"
+  [style.background-image]="torneioService.identidade.bannerUrl ? 'linear-gradient(rgba(18,18,18,.94), rgba(18,18,18,.98)), url(' + torneioService.identidade.bannerUrl + ')' : null">
   
   <header class="app-header" style="display: flex; flex-direction: column; align-items: center; padding-bottom: 10px;">
-    <h1 style="margin-bottom: 5px;">🏆 Torneio de Tênis de Mesa</h1>
+    <div class="club-brand">
+      <img *ngIf="torneioService.identidade.logoUrl" [src]="torneioService.identidade.logoUrl" [alt]="torneioService.identidade.nomeClube">
+      <div>
+        <h1 style="margin-bottom: 2px;">{{torneioService.identidade.nomeClube}}</h1>
+        <small>{{torneioService.identidade.slogan}}</small>
+      </div>
+    </div>
     
     <div class="cat-selector" style="text-align: center; width: 100%; max-width: 300px;">
       <select [ngModel]="torneioService.categoriaAtivaId" (ngModelChange)="torneioService.selecionarCategoria($event)" style="width: 100%; padding: 8px; border-radius: 4px; background: var(--surface-hover); color: white; border: 1px solid var(--border-color); font-size: 1rem;">

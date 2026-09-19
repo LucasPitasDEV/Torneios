@@ -2,12 +2,21 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, timer } from 'rxjs';
 import { switchMap, tap } from 'rxjs/operators';
-import { Torneio, Grupo, Jogo, Atleta, LinhaClassificacao, BancoDeDados } from '../models/torneio.models';
+import { Torneio, Grupo, Jogo, Atleta, LinhaClassificacao, BancoDeDados, IdentidadeClube } from '../models/torneio.models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TorneioService {
+  readonly identidadePadrao: IdentidadeClube = {
+    nomeClube: 'Clube de Tênis de Mesa',
+    slogan: 'Resultados em tempo real',
+    logoUrl: '',
+    bannerUrl: '',
+    corPrimaria: '#0052cc',
+    corSecundaria: '#00c853'
+  };
+
   private get apiUrl(): string {
     const host = window.location.hostname || 'localhost';
     return `http://${host}:3000/api/torneio`;
@@ -29,7 +38,7 @@ export class TorneioService {
   carregarTorneio(): void {
     this.http.get<BancoDeDados>(this.apiUrl).subscribe({
       next: (dados) => {
-        let db = dados;
+        let db = this.normalizarDb(dados);
         // Migração de formato antigo para novo
         if (!db.categorias) {
             const torneioAntigo = dados as any;
@@ -71,12 +80,13 @@ export class TorneioService {
     return timer(0, intervaloMs).pipe(
       switchMap(() => this.http.get<BancoDeDados>(this.apiUrl)),
       tap(dados => {
-        let db = dados;
+        let db = this.normalizarDb(dados);
         if (!db.categorias) {
             const torneioAntigo = dados as any;
             db = { categorias: [{...torneioAntigo, nome: 'Série A/B'}], historico: torneioAntigo.historico || [] };
             delete (db.categorias[0] as any).historico;
         }
+
         this.dbSubject.next(db);
         if (!this.categoriaAtivaId && db.categorias && db.categorias.length > 0) {
             this.selecionarCategoria(db.categorias[0].id);
@@ -85,6 +95,24 @@ export class TorneioService {
         }
       })
     );
+  }
+
+  private normalizarDb(dados: BancoDeDados): BancoDeDados {
+    return {
+      ...dados,
+      identidade: { ...this.identidadePadrao, ...dados.identidade }
+    };
+  }
+
+  get identidade(): IdentidadeClube {
+    return this.dbSubject.value?.identidade || this.identidadePadrao;
+  }
+
+  salvarIdentidade(identidade: IdentidadeClube): void {
+    const db = this.dbSubject.value;
+    if (!db) return;
+    db.identidade = { ...this.identidadePadrao, ...identidade };
+    this.salvarDb(db);
   }
 
   selecionarCategoria(id: string): void {
@@ -126,9 +154,16 @@ export class TorneioService {
 
   salvarDb(db: BancoDeDados): void {
     const headers = { 'X-Admin-Token': 'AdminTorneio123' };
-    this.http.post<BancoDeDados>(this.apiUrl, db, { headers }).subscribe(() => {
-      this.dbSubject.next(db);
-      this.atualizarTorneioSubject(db);
+    this.http.post<BancoDeDados>(this.apiUrl, db, { headers }).subscribe({
+      next: () => {
+        this.dbSubject.next(db);
+        this.atualizarTorneioSubject(db);
+      },
+      error: (err) => {
+        const mensagem = err?.error?.erro || 'Não foi possível salvar as alterações.';
+        console.error('Erro ao salvar o torneio:', err);
+        alert(mensagem);
+      }
     });
   }
 

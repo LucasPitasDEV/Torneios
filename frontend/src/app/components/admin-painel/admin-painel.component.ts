@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TorneioService } from '../../services/torneio.service';
-import { Torneio, BancoDeDados } from '../../models/torneio.models';
+import { Torneio, BancoDeDados, IdentidadeClube } from '../../models/torneio.models';
 import { Subscription } from 'rxjs';
 import { AdminInscricaoComponent } from './admin-inscricao/admin-inscricao.component';
 import { AdminGruposComponent } from './admin-grupos/admin-grupos.component';
@@ -31,6 +31,9 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
   modalEditarRegras = false;
   regrasTexto = '';
   linkCopiado = false;
+  modalIdentidade = false;
+  identidadeEdicao: IdentidadeClube = { ...this.torneioService.identidadePadrao };
+  identidadeSalva = false;
 
   constructor(public torneioService: TorneioService) { }
 
@@ -54,6 +57,42 @@ export class AdminPainelComponent implements OnInit, OnDestroy {
     if (nome && nome.trim()) {
       this.torneioService.criarCategoria(nome.trim());
     }
+  }
+
+  abrirIdentidade(): void {
+    this.identidadeEdicao = { ...this.torneioService.identidade };
+    this.identidadeSalva = false;
+    this.modalIdentidade = true;
+  }
+
+  salvarIdentidade(): void {
+    this.torneioService.salvarIdentidade(this.identidadeEdicao);
+    this.identidadeSalva = true;
+    setTimeout(() => this.modalIdentidade = false, 700);
+  }
+
+  fecharIdentidade(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.modalIdentidade = false;
+    }
+  }
+
+  selecionarImagem(event: Event, campo: 'logoUrl' | 'bannerUrl'): void {
+    const input = event.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+    if (!arquivo) return;
+    if (!arquivo.type.startsWith('image/')) {
+      alert('Selecione uma imagem válida.');
+      return;
+    }
+    if (arquivo.size > 3 * 1024 * 1024) {
+      alert('A imagem deve ter no máximo 3 MB.');
+      input.value = '';
+      return;
+    }
+    const leitor = new FileReader();
+    leitor.onload = () => this.identidadeEdicao[campo] = String(leitor.result);
+    leitor.readAsDataURL(arquivo);
   }
 
   imprimirSumulas(): void {

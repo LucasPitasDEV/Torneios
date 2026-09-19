@@ -4,12 +4,22 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'AdminTorneio123';
 const DATA_FILE = path.join(__dirname, 'torneio_data.json');
 const RULES_DIR = path.join(__dirname, 'rules');
 const RULES_FILE = path.join(RULES_DIR, 'custom_rules.md');
 const LOGS_DIR = path.join(__dirname, 'logs');
 const LOGS_INDEX = path.join(LOGS_DIR, 'index.json');
+
+const identidadePadrao = {
+    nomeClube: 'Clube de Tênis de Mesa',
+    slogan: 'Resultados em tempo real',
+    logoUrl: '',
+    bannerUrl: '',
+    corPrimaria: '#0052cc',
+    corSecundaria: '#00c853'
+};
 
 app.use(cors({
     origin: true,
@@ -17,18 +27,24 @@ app.use(cors({
     allowedHeaders: ['Content-Type','X-Admin-Token']
 }));
 
+app.use((req, res, next) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    next();
+});
+
 // Log de todas as requisições para ajudar debug
 app.use((req, res, next) => {
     console.log(`[REQ] ${req.method} ${req.url} from ${req.ip}`);
     next();
 });
-app.use(express.json());
+// O estado do torneio pode conter imagens de identidade em data URL.
+app.use(express.json({ limit: '10mb' }));
 
 // Middleware para validar Token do Admin em rotas POST, PUT, DELETE
 const validarToken = (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'OPTIONS') {
         const token = req.headers['x-admin-token'];
-        if (token !== 'AdminTorneio123') {
+        if (token !== ADMIN_TOKEN) {
             return res.status(403).json({ erro: 'Acesso negado. Token inválido.' });
         }
     }
@@ -82,6 +98,7 @@ const lerDados = () => {
     try {
         if (!fs.existsSync(DATA_FILE)) {
             const initialData = {
+                identidade: { ...identidadePadrao },
                 id: "torneio_1",
                 nome: "Torneio de Tênis de Mesa",
                 config: { tamanhoDoGrupo: 4, formatoGrupos: "MD3", formatoMataMata: "MD5" },
@@ -100,7 +117,9 @@ const lerDados = () => {
             return initialData;
         }
         const data = fs.readFileSync(DATA_FILE, 'utf8');
-        return JSON.parse(data);
+        const dados = JSON.parse(data);
+        if (!dados.identidade) dados.identidade = { ...identidadePadrao };
+        return dados;
     } catch (error) {
         console.error("Erro ao ler dados:", error);
         return null;
@@ -211,7 +230,14 @@ app.post('/api/torneio', (req, res) => {
     }
 });
 
+app.use((err, req, res, next) => {
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({ erro: 'Payload muito grande. Reduza o tamanho das imagens.' });
+    }
+    next(err);
+});
+
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Servidor rodando na porta ${PORT} (0.0.0.0).`);
-    console.log(`Token Administrativo para modificações: AdminTorneio123`);
+    console.log(`Token Administrativo para modificações: ${ADMIN_TOKEN}`);
 });

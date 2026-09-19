@@ -1006,5 +1006,13 @@
       "bronzeSecundarioId": "5zylcus",
       "bronzeSecundarioNome": "Joãozinho"
     }
-  ]
+  ],
+  "identidade": {
+    "slogan": "Resultados em tempo real",
+    "nomeClube": "Clube de Tênis de Mesa",
+    "corPrimaria": "#0052cc",
+    "logoUrl": "",
+    "corSecundaria": "#00c853",
+    "bannerUrl": ""
+  }
 }
